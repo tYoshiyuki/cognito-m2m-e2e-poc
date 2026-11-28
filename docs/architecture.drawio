@@ -1,0 +1,127 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="prod-a" name="推奨構成 (クロスアカウント)">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1420" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="Cognito M2M 認証：内部 ALB の JWT 検証 + cognito-idp VPC エンドポイント（NAT / IGW なし）" style="text;html=1;fontSize=18;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1100" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="region" value="AWS リージョン ap-northeast-1" style="points=[];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_region;strokeColor=#00A4A6;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#147EBA;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="60" width="1360" height="855" as="geometry" />
+        </mxCell>
+
+        <mxCell id="acctB" value="呼び出し側 AWS アカウント" style="points=[];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_account;strokeColor=#CD2264;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#CD2264;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="60" y="100" width="440" height="500" as="geometry" />
+        </mxCell>
+        <mxCell id="vpcB" value="クライアント VPC（IGW / NAT なし）" style="points=[];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_vpc2;strokeColor=#8C4FFF;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#AAB7B8;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="80" y="140" width="400" height="440" as="geometry" />
+        </mxCell>
+        <mxCell id="ec2B" value="クライアントアプリ&lt;br&gt;（EC2 など、IAM ロール不要）" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=top;verticalAlign=bottom;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;" vertex="1" parent="1">
+          <mxGeometry x="140" y="230" width="64" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="vpceB" value="cognito-idp&lt;br&gt;インターフェイス VPCE&lt;br&gt;（private DNS &lt;b&gt;有効：必須&lt;/b&gt;）" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=none;dashed=0;labelPosition=right;verticalLabelPosition=middle;verticalAlign=middle;align=left;spacingLeft=4;html=1;fontSize=12;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.endpoints;" vertex="1" parent="1">
+          <mxGeometry x="146" y="440" width="52" height="52" as="geometry" />
+        </mxCell>
+
+        <mxCell id="tgw" value="Transit Gateway&lt;br&gt;（VPC ピアリング等でも可）" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.transit_gateway;" vertex="1" parent="1">
+          <mxGeometry x="560" y="230" width="64" height="64" as="geometry" />
+        </mxCell>
+
+        <mxCell id="acctW" value="API 提供側 AWS アカウント" style="points=[];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_account;strokeColor=#CD2264;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#CD2264;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="690" y="100" width="680" height="500" as="geometry" />
+        </mxCell>
+        <mxCell id="vpcW" value="API VPC（IGW / NAT なし）" style="points=[];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_vpc2;strokeColor=#8C4FFF;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#AAB7B8;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="710" y="140" width="640" height="440" as="geometry" />
+        </mxCell>
+        <mxCell id="alb" value="内部 ALB（HTTPS）&lt;br&gt;&lt;b&gt;jwt-validation&lt;/b&gt;&lt;br&gt;issuer / client_id" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=none;dashed=0;verticalLabelPosition=top;verticalAlign=bottom;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.application_load_balancer;" vertex="1" parent="1">
+          <mxGeometry x="820" y="230" width="64" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="app" value="バックエンドアプリ&lt;br&gt;（ALB ターゲット）" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="230" width="64" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="vpceW" value="cognito-idp&lt;br&gt;インターフェイス VPCE&lt;br&gt;（private DNS 有効のままで OK）" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=none;dashed=0;labelPosition=right;verticalLabelPosition=middle;verticalAlign=middle;align=left;spacingLeft=4;html=1;fontSize=12;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.endpoints;" vertex="1" parent="1">
+          <mxGeometry x="760" y="440" width="52" height="52" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cognito" value="Cognito ユーザープール&lt;br&gt;（&lt;b&gt;ドメインなし&lt;/b&gt;）&lt;br&gt;リソースサーバー poc-api/all_access（全操作）&lt;br&gt;M2M クライアント（ALLOW_CLIENT_TOKEN_AUTH）" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cognito;" vertex="1" parent="1">
+          <mxGeometry x="420" y="650" width="64" height="64" as="geometry" />
+        </mxCell>
+
+        <mxCell id="f1" value="① GetClientToken&lt;br&gt;（署名なし、client_id / secret）" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#DD344C;strokeWidth=2;fontSize=11;fontColor=#DD344C;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ec2B" target="vpceB">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f1b" value="PrivateLink" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;dashed=1;strokeColor=#DD344C;fontSize=11;fontColor=#DD344C;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="vpceB" target="cognito">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="172" y="682" /></Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="f2a" value="② HTTPS&lt;br&gt;Authorization: Bearer &amp;lt;token&amp;gt;" style="html=1;endArrow=none;strokeColor=#147EBA;strokeWidth=2;fontSize=11;fontColor=#147EBA;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ec2B" target="tgw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2b" value="" style="html=1;endArrow=block;strokeColor=#147EBA;strokeWidth=2;" edge="1" parent="1" source="tgw" target="alb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="f3" value="③ JWKS 取得（ALB ノードから）" style="edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;html=1;endArrow=block;strokeColor=#7AA116;strokeWidth=2;fontSize=11;fontColor=#3F6E00;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="alb" target="vpceW">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f3b" value="PrivateLink" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;dashed=1;strokeColor=#7AA116;fontSize=11;fontColor=#3F6E00;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="vpceW" target="cognito">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="786" y="682" /></Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="f4" value="④ 検証 OK → forward&lt;br&gt;（NG は 401 で ALB が拒否）" style="html=1;endArrow=block;strokeColor=#147EBA;strokeWidth=2;fontSize=11;fontColor=#147EBA;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="alb" target="app">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="jwksnote" value="&lt;b&gt;jwks_endpoint に指定する URL&lt;/b&gt;&lt;br&gt;https://vpce-xxxx-yyyy.cognito-idp.&lt;br&gt;ap-northeast-1.vpce.amazonaws.com&lt;br&gt;/&amp;lt;poolId&amp;gt;/.well-known/jwks.json&lt;br&gt;&lt;br&gt;× 通常の cognito-idp.&amp;lt;region&amp;gt;.amazonaws.com&lt;br&gt;　→ 500 JWKSRequestTimeout（NAT なしでは届かない）&lt;br&gt;&lt;br&gt;※ vpce-… の DNS 名はパブリック DNS のレコード&lt;br&gt;　→ &lt;b&gt;private DNS の無効化は不要&lt;/b&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=14;fillColor=#F2F8E8;strokeColor=#7AA116;fontSize=11;align=left;spacingLeft=8;verticalAlign=top;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="350" width="310" height="190" as="geometry" />
+        </mxCell>
+
+        <mxCell id="points" value="&lt;b&gt;ポイント&lt;/b&gt;&lt;br&gt;・ユーザープールは&lt;b&gt;ドメインなし&lt;/b&gt;（ドメインがあると VPCE 経由のリクエストが全て失敗する）&lt;br&gt;・トークン取得は /oauth2/token ではなく &lt;b&gt;GetClientToken&lt;/b&gt;（IAM 不要。CLI は --no-sign-request）&lt;br&gt;・ALB は JWKS を「&lt;b&gt;パブリック DNS で名前解決し、VPC 内の経路で接続&lt;/b&gt;」する&lt;br&gt;　→ パブリック DNS で VPCE のプライベート IP が返る VPCE の DNS 名を指定すれば NAT なしで届く&lt;br&gt;・&lt;font color=&quot;#CD2264&quot;&gt;注意：この ALB の挙動は非公開仕様（変更リスク）。採用前に AWS サポートへ確認推奨&lt;/font&gt;&lt;br&gt;・&lt;font color=&quot;#CD2264&quot;&gt;注意：URL に VPCE ID が入る。VPCE 再作成時は jwks_endpoint も更新（Terraform で参照）&lt;/font&gt;&lt;br&gt;・VPCE の &lt;b&gt;private DNS は無効化不要&lt;/b&gt;：呼び出し側は GetClientToken を通常ホスト名で呼ぶため&lt;b&gt;有効が必須&lt;/b&gt;、&lt;br&gt;　API 提供側は ALB に影響しないので有効のままで OK（アプリ側で Cognito を呼ぶ場合にも使える）" style="text;html=1;whiteSpace=wrap;fontSize=12;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;strokeColor=#AAB7B8;fillColor=#FAFAFA;rounded=1;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="690" y="700" width="680" height="175" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="poc" name="PoC 検証構成と結果 (1 アカウント)">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1420" pageHeight="960" math="0" shadow="0">
+      <root>
+<mxCell id="0" />
+<mxCell id="1" parent="0" />
+<mxCell id="t" value="PoC 検証構成（このリポジトリの Terraform、1 アカウント完結）" style="text;html=1;fontSize=18;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="40" y="20" width="900" height="30" as="geometry" /></mxCell>
+<mxCell id="acct" value="検証用 AWS アカウント / ap-northeast-1" style="points=[];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;dashed=0;fontStyle=1;grIcon=mxgraph.aws4.group_account;strokeColor=#CD2264;fontColor=#CD2264;" vertex="1" parent="1"><mxGeometry x="30" y="60" width="1360" height="505" as="geometry" /></mxCell>
+<mxCell id="vpc" value="VPC 10.98.0.0/16（IGW / NAT なし、プライベートサブネット × 2 AZ）" style="points=[];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;dashed=0;fontStyle=0;grIcon=mxgraph.aws4.group_vpc2;strokeColor=#8C4FFF;fontColor=#AAB7B8;" vertex="1" parent="1"><mxGeometry x="50" y="100" width="900" height="380" as="geometry" /></mxCell>
+<mxCell id="eice" value="EC2 Instance&lt;br&gt;Connect Endpoint" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;strokeColor=none;dashed=0;html=1;fontSize=12;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.endpoints;verticalLabelPosition=bottom;verticalAlign=top;align=center;fillColor=#ED7100;fontSize=11;" vertex="1" parent="1"><mxGeometry x="80" y="190" width="44" height="44" as="geometry" /></mxCell>
+<mxCell id="ec2" value="テスト EC2（クライアント役）&lt;br&gt;AL2023 / IAM ロールなし" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;strokeColor=#ffffff;dashed=0;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;verticalLabelPosition=top;verticalAlign=bottom;align=center;fillColor=#ED7100;resIcon=mxgraph.aws4.ec2;" vertex="1" parent="1"><mxGeometry x="200" y="180" width="64" height="64" as="geometry" /></mxCell>
+<mxCell id="alb2" value="内部 ALB&lt;br&gt;jwt-validation（/api/*）&lt;br&gt;/ping は認証なし" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=none;dashed=0;html=1;fontSize=12;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.application_load_balancer;verticalLabelPosition=top;verticalAlign=bottom;align=center;" vertex="1" parent="1"><mxGeometry x="480" y="180" width="64" height="64" as="geometry" /></mxCell>
+<mxCell id="vpce1" value="cognito-idp&lt;br&gt;VPCE" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;strokeColor=none;dashed=0;html=1;fontSize=12;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.endpoints;labelPosition=left;verticalLabelPosition=middle;verticalAlign=middle;align=right;spacingRight=4;fillColor=#8C4FFF;" vertex="1" parent="1"><mxGeometry x="206" y="360" width="52" height="52" as="geometry" /></mxCell>
+<mxCell id="vpce2" value="execute-api VPCE&lt;br&gt;（比較用）" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;strokeColor=none;dashed=0;html=1;fontSize=12;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.endpoints;verticalLabelPosition=bottom;verticalAlign=top;align=center;fillColor=#8C4FFF;" vertex="1" parent="1"><mxGeometry x="760" y="326" width="52" height="52" as="geometry" /></mxCell>
+<mxCell id="cog2" value="Cognito ユーザープール（ドメインなし）&lt;br&gt;scope: poc-api/all_access" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;strokeColor=#ffffff;dashed=0;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;labelPosition=right;verticalLabelPosition=middle;verticalAlign=middle;align=left;spacingLeft=4;fillColor=#DD344C;resIcon=mxgraph.aws4.cognito;" vertex="1" parent="1"><mxGeometry x="1040" y="480" width="64" height="64" as="geometry" /></mxCell>
+<mxCell id="apigw" value="Private REST API（比較用）&lt;br&gt;GET /jwks&lt;br&gt;HTTP_PROXY → Cognito JWKS" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;strokeColor=#ffffff;dashed=0;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;labelPosition=right;verticalLabelPosition=middle;verticalAlign=middle;align=left;spacingLeft=4;fillColor=#E7157B;resIcon=mxgraph.aws4.api_gateway;" vertex="1" parent="1"><mxGeometry x="1040" y="320" width="64" height="64" as="geometry" /></mxCell>
+<mxCell id="s3" value="S3&lt;br&gt;ALB アクセスログ&lt;br&gt;（error_reason）" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;strokeColor=#ffffff;dashed=0;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;verticalLabelPosition=bottom;verticalAlign=top;align=center;fillColor=#7AA116;resIcon=mxgraph.aws4.s3;" vertex="1" parent="1"><mxGeometry x="1250" y="180" width="64" height="64" as="geometry" /></mxCell>
+<mxCell id="e0" value="SSH" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;dashed=1;strokeColor=#ED7100;" edge="1" parent="1" source="eice" target="ec2"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+<mxCell id="e2" value="HTTPS + Bearer" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;strokeColor=#147EBA;strokeWidth=2;fontColor=#147EBA;" edge="1" parent="1" source="ec2" target="alb2"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+<mxCell id="e1" value="GetClientToken" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;endArrow=block;strokeColor=#DD344C;strokeWidth=2;fontColor=#DD344C;" edge="1" parent="1" source="ec2" target="vpce1"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+<mxCell id="e3" value="JWKS（cognito_vpce：推奨）" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;strokeColor=#7AA116;strokeWidth=2;fontColor=#3F6E00;" edge="1" parent="1" source="alb2" target="vpce1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="496" y="386" /></Array></mxGeometry></mxCell>
+<mxCell id="e4" value="JWKS（apigw_vpce）" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;dashed=1;strokeColor=#7AA116;strokeWidth=2;fontColor=#3F6E00;" edge="1" parent="1" source="alb2" target="vpce2"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="528" y="352" /></Array></mxGeometry></mxCell>
+<mxCell id="e5" value="PrivateLink" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;dashed=1;strokeColor=#8C4FFF;fontColor=#8C4FFF;" edge="1" parent="1" source="vpce1" target="cog2"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="232" y="512" /></Array></mxGeometry></mxCell>
+<mxCell id="e6" value="PrivateLink" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;dashed=1;strokeColor=#8C4FFF;fontColor=#8C4FFF;" edge="1" parent="1" source="vpce2" target="apigw"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+<mxCell id="e7" value="JWKS" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;dashed=1;strokeColor=#E7157B;fontColor=#E7157B;" edge="1" parent="1" source="apigw" target="cog2"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+<mxCell id="e8" value="アクセスログ" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;dashed=1;strokeColor=#7AA116;fontColor=#3F6E00;" edge="1" parent="1" source="alb2" target="s3"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+<mxCell id="res" value="&lt;table border=&quot;1&quot; cellpadding=&quot;4&quot; style=&quot;border-collapse:collapse;font-size:12px;&quot;&gt;&lt;tr style=&quot;background:#EEEEEE;&quot;&gt;&lt;th&gt;ALB の jwks_endpoint&lt;/th&gt;&lt;th&gt;パブリック DNS の解決先&lt;/th&gt;&lt;th&gt;正しいトークン&lt;/th&gt;&lt;th&gt;error_reason&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;cognito-idp.ap-northeast-1.amazonaws.com（直接）&lt;/td&gt;&lt;td&gt;パブリック IP&lt;/td&gt;&lt;td style=&quot;color:#CD2264;&quot;&gt;500&lt;/td&gt;&lt;td&gt;JWKSRequestTimeout&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&amp;lt;api-id&amp;gt;.execute-api…（Private API 通常名）&lt;/td&gt;&lt;td&gt;NXDOMAIN&lt;/td&gt;&lt;td style=&quot;color:#CD2264;&quot;&gt;562&lt;/td&gt;&lt;td&gt;JWKSRequestFailed&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&amp;lt;api-id&amp;gt;-&amp;lt;vpce-id&amp;gt;.execute-api…（VPCE 固有名）&lt;/td&gt;&lt;td&gt;VPCE のプライベート IP&lt;/td&gt;&lt;td style=&quot;color:#3F6E00;&quot;&gt;&lt;b&gt;200&lt;/b&gt;&lt;/td&gt;&lt;td&gt;-（改ざんは 401）&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;vpce-xxx.cognito-idp.ap-northeast-1.vpce.amazonaws.com&lt;/td&gt;&lt;td&gt;VPCE のプライベート IP&lt;/td&gt;&lt;td style=&quot;color:#3F6E00;&quot;&gt;&lt;b&gt;200&lt;/b&gt;&lt;/td&gt;&lt;td&gt;-（改ざんは 401）&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="text;html=1;whiteSpace=wrap;overflow=fill;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="30" y="590" width="900" height="150" as="geometry" />
+        </mxCell>
+<mxCell id="res2" value="&lt;b&gt;その他の確認結果&lt;/b&gt;&lt;br&gt;・GetClientToken：VPCE 経由・IAM なしで成功&lt;br&gt;　（CLI は --no-sign-request）&lt;br&gt;・トークン：token_use=access / scope / client_id / iss=cognito-idp&lt;br&gt;・Private API + Cognito オーソライザー &lt;br&gt;　+ VPC link V2 → ALB も成功（正 200 / 不正 401・403）&lt;br&gt;・ALB は JWKS をキャッシュ（2 回の検証で取得 1 回）" style="text;html=1;whiteSpace=wrap;fontSize=12;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;strokeColor=#AAB7B8;fillColor=#FAFAFA;rounded=1;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="960" y="590" width="430" height="130" as="geometry" />
+        </mxCell>
+</root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
